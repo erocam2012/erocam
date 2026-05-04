@@ -1,74 +1,27 @@
-# aws_iot_js_simple_template 
+# Erocam Commerce Starter (Rivhit + iCredit)
 
-This is an attempt to easily perform basic tasks for aws iot core - things.
-It uses aws-iot-device-sdk-v2 . For more details check
-[aws-sdk](https://github.com/aws/aws-iot-device-sdk-js-v2)
-## Installation
+This repository now contains a starter backend for a custom ecommerce system that integrates with:
+- Rivhit Online API (products, invoices)
+- iCredit API (payment page checkout)
 
-Use git to clone aws_iot_js_simple_template and npm to install dependencies.
+## Quick start
 
 ```bash
-git clone https://github.com/mishrasatyam/aws-iot-js-template.git
-cd aws-iot-js-template && npm install
+npm install
+cp .env.example .env
+npm run dev
 ```
-## Prerequesties
-Make sure your policy allows node js sdk and topics used by you.eg(topic is sensor here):
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "iot:Publish",
-        "iot:Receive"
-      ],
-      "Resource": [
-        "arn:aws:iot:ap-south-1:77********36:client/sdk-nodejs-*",
-        "arn:aws:iot:ap-south-1:77********36:topic/sensor"
-      ]
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "iot:Subscribe"
-      ],
-      "Resource": [
-        "arn:aws:iot:ap-south-1:77********36:client/sdk-nodejs-*",
-        "arn:aws:iot:ap-south-1:77********36:topicfilter/sensor"
-      ]
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "iot:Connect"
-      ],
-      "Resource": [
-        "arn:aws:iot:ap-south-1:77********36:client/sdk-nodejs-*"
-      ]
-    }
-  ]
-}
-```
-Assuming your thing name is thing1.\
-You will get files like root-CA.Crt , thing1.cert.pem, thing1.private.pem, thing1.public.key and start.sh .\
-Put all above files(except start.sh) in files folder.\
-Edit  a config.json mentioning below fields(easily find endpoint and client_id in start.sh) and file paths.eg:
-```json
-{
-    "endpoint":"a*************-ats.iot.ap-*****-1.amazonaws.com",
-    "root_ca_cert":"files/root-CA.crt",
-    "pem_cert": "files/thing1.cert.pem",
-    "private_key":"files/thing1.private.key",
-    "client_id":"sdk-nodejs-b*******-4***-4***-a***-1**********b"
-}
-```
-## Usage
 
-```node 
-node index.js
-```
-It will publish a message sending {Temperature:23.65}. You cn edit index.js to customise data as per your needs.
+## Implemented endpoints
 
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
+- `GET /health`
+- `GET /api/products/sync` - pull products from Rivhit
+- `POST /api/checkout/start` - create iCredit payment URL
+- `POST /api/checkout/webhook/icredit` - on paid, create Rivhit tax invoice
+- `POST /api/sync/run` - placeholder bidirectional sync trigger
+
+## Notes
+
+- Do **not** commit real API tokens.
+- Current endpoints are scaffolding and may require adjustment to exact Rivhit/iCredit endpoint names from your docs.
+- Recommended next step: add DB (PostgreSQL + Prisma), queues, and admin product content layer.
